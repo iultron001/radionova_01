@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Upload, Download, AlertCircle, PieChart } from 'lucide-react';
 import { ModalityMeta, CVAnalysisResult, LLMAnalysisResult, AnyAnalysisResult } from '../types';
+import { getApiUrl } from '../apiConfig';
 import { ImageDiffViewer } from './ImageDiffViewer';
 import { GuidanceCard } from './GuidanceCard';
 import { LLMExplanationCard } from './LLMExplanationCard';
@@ -48,7 +49,7 @@ export const ModalitySection: React.FC<ModalitySectionProps> = ({
         endpoint = `/explain/${meta.id}`;
       }
 
-      const response = await fetch(endpoint, {
+      const response = await fetch(getApiUrl(endpoint), {
         method: 'POST',
         body: formData
       });

@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { X, Send, Bot, User, Sparkles, Copy, Check, Trash2, ArrowRight, Key, Settings2 } from 'lucide-react';
 import { ChatMessage, AnyAnalysisResult } from '../types';
+import { getApiUrl } from '../apiConfig';
 
 interface ChatAssistantProps {
   isOpen: boolean;
@@ -74,7 +75,7 @@ export const ChatAssistant: React.FC<ChatAssistantProps> = ({
     setLoading(true);
 
     try {
-      const response = await fetch('/assistant', {
+      const response = await fetch(getApiUrl('/assistant'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

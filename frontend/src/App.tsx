@@ -7,6 +7,7 @@ import { ChatAssistant } from './components/ChatAssistant';
 import { ReportHistory } from './components/ReportHistory';
 import { AuthPortal } from './components/AuthPortal';
 import { MessageSquare, Layers, Maximize2, Minimize2, ChevronRight } from 'lucide-react';
+import { getApiUrl } from './apiConfig';
 
 const MODALITIES: Record<ModalityId, ModalityMeta> = {
   chest_xray: {
@@ -108,7 +109,7 @@ export const App: React.FC = () => {
 
   const handleDownloadPdf = async (resultData: AnyAnalysisResult) => {
     try {
-      const response = await fetch('/report', {
+      const response = await fetch(getApiUrl('/report'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(resultData)
