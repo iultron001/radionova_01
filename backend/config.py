@@ -13,7 +13,14 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     PORT: int = 8000
     HOST: str = "0.0.0.0"
-    CORS_ORIGINS: List[str] = ["http://localhost:5173", "http://localhost:3000", "*"]
+    CORS_ORIGINS: List[str] = [
+        "http://localhost:5173", 
+        "http://localhost:3000", 
+        "http://127.0.0.1:5173", 
+        "http://127.0.0.1:3000",
+        "https://iultron001.github.io",
+        "*"
+    ]
 
     # Model Checkpoints
     CHEST_MODEL_PATH: str = "model/weights/chest_densenet121.pth"

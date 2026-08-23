@@ -8,6 +8,7 @@ import { ReportHistory } from './components/ReportHistory';
 import { AuthPortal } from './components/AuthPortal';
 import { MessageSquare, Layers, Maximize2, Minimize2, ChevronRight } from 'lucide-react';
 import { getApiUrl } from './apiConfig';
+import { openClientPrintReport } from './printReportHelper';
 
 const MODALITIES: Record<ModalityId, ModalityMeta> = {
   chest_xray: {
@@ -125,7 +126,8 @@ export const App: React.FC = () => {
       a.remove();
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      alert('Could not generate PDF. Verify the backend service is running.');
+      console.warn('Backend PDF endpoint unavailable, using browser printable report format:', err);
+      openClientPrintReport(resultData);
     }
   };
 

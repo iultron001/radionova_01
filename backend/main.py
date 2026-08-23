@@ -23,10 +23,11 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
-# CORS Configuration for Swiss UI Frontend
+# CORS Configuration for Swiss UI Frontend & GitHub Pages
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
+    allow_origin_regex=r"https?://.*",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
